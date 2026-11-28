@@ -1,400 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>M. Zuhad Dzulfikar — About Me</title>
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23b94040'/><text x='50' y='68' font-family='Georgia,serif' font-size='42' font-weight='400' fill='white' text-anchor='middle'>ZD</text></svg>" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --header-height: 80px;
-      --serif: 'EB Garamond', Georgia, serif;
-      --sans:  'DM Sans', sans-serif;
-      --ink:   #1a1a18;
-      --ink-2: #6b6b67;
-      --ink-3: #7e7e7e;
-      --rule:  rgba(0,0,0,0.10);
-      --bg:    #ffffff;
-      --bg-2:  #f7f6f4;
-      --accent:      #b94040;
-      --accent-soft: rgba(185, 64, 64, 0.07);
-    }
-
-    html[data-theme="dark"] {
-      --ink:   #e8e6e1;
-      --ink-2: #9a9892;
-      --ink-3: #6a6a66;
-      --rule:  rgba(255,255,255,0.10);
-      --bg:    #141412;
-      --bg-2:  #1e1d1b;
-      --accent:      #c95555;
-      --accent-soft: rgba(201, 85, 85, 0.10);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      padding-top: var(--header-height);
-      -webkit-font-smoothing: antialiased;
-      transition: background 0.35s ease, color 0.35s ease;
-    }
-
-    /* ─── PAGE TRANSITIONS ─── */
-    @keyframes pageEnter {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pageExit {
-      from { opacity: 1; transform: translateY(0); }
-      to   { opacity: 0; transform: translateY(-40px); }
-    }
-    body { animation: pageEnter 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
-    body.leaving {
-      animation: pageExit 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-      pointer-events: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      body, body.leaving { animation: none; }
-    }
-
-    /* ─── HEADER ─── */
-    header {
-      position: fixed;
-      top: 0; left: 0; width: 100%;
-      height: var(--header-height);
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 0.5px solid var(--rule);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2.5rem;
-      z-index: 999;
-      transition: background 0.35s ease;
-    }
-    html[data-theme="dark"] header { background: rgba(20,20,18,0.92); }
-
-    .header-name { font-family: var(--sans); font-weight: 500; font-size: 0.9rem; color: var(--ink); letter-spacing: 0.01em; }
-    .header-sub  { font-size: 0.72rem; color: var(--ink-2); margin-top: 2px; font-weight: 300; }
-
-    nav { display: flex; gap: 2rem; align-items: center; }
-    nav a { font-size: 0.8rem; color: var(--ink-2); text-decoration: none; font-weight: 400; letter-spacing: 0.02em; transition: color 0.2s; }
-    nav a:hover { color: var(--ink); }
-    nav a.active { color: var(--accent); font-weight: 500; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
-
-    /* ─── DARK MODE TOGGLE ─── */
-    .theme-toggle {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      cursor: pointer;
-      background: none;
-      border: 0.5px solid var(--rule);
-      border-radius: 40px;
-      padding: 0.3rem 0.75rem 0.3rem 0.55rem;
-      color: var(--ink-2);
-      font-family: var(--sans);
-      font-size: 0.72rem;
-      font-weight: 300;
-      letter-spacing: 0.02em;
-      transition: border-color 0.2s, color 0.2s;
-      white-space: nowrap;
-    }
-    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-    .theme-toggle .toggle-icon { font-size: 0.85rem; transition: transform 0.4s ease; display: inline-block; }
-    html[data-theme="dark"] .theme-toggle .toggle-icon { transform: rotate(180deg); }
-    .toggle-label-light { display: inline; }
-    .toggle-label-dark  { display: none; }
-    html[data-theme="dark"] .toggle-label-light { display: none; }
-    html[data-theme="dark"] .toggle-label-dark  { display: inline; }
-
-    /* ─── PAGE WRAPPER ─── */
-    .page {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 7rem 2.5rem 6rem;
-    }
-
-    /* ─── HERO ─── */
-    .hero {
-      margin-bottom: 4rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-      align-items: end;
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(3.2rem, 6.5vw, 5.6rem);
-      font-weight: 400;
-      line-height: 1.02;
-      color: var(--ink);
-      text-align: justify;
-      hyphens: auto;
-    }
-    h1 em { font-style: italic; color: var(--accent); }
-
-    .hero-meta {
-      padding-bottom: 0.4rem;
-    }
-    .hero-quote {
-      font-family: var(--serif);
-      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-      font-style: italic;
-      font-weight: 400;
-      color: var(--ink-2);
-      line-height: 1.65;
-      border-left: 2px solid var(--accent);
-      padding-left: 1.2rem;
-    }
-    .hero-quote cite {
-  display: block;
-  margin-top: 0.9rem;
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-
-.hero-quote cite .cite-desc {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.03em;
-  text-transform: none;
-  opacity: 0.7;
-}
-
-    @media (max-width: 680px) {
-      .hero { grid-template-columns: 1fr; gap: 2rem; }
-    }
-
-    /* ─── SECTION ROWS ─── */
-    .section-row {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 3.5rem;
-      padding: 2.8rem 0;
-      border-top: 0.5px solid var(--rule);
-      align-items: start;
-    }
-    .section-row:last-of-type { border-bottom: 0.5px solid var(--rule); }
-
-    h2 {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink);
-      padding-top: 0.15rem;
-    }
-    h2 em { font-style: italic; color: var(--accent); }
-
-    .section-body p {
-      font-family: var(--sans);
-      font-size: 0.875rem;
-      font-weight: 300;
-      line-height: 1.95;
-      color: var(--ink-2);
-      text-align:justify;
-      hyphens:auto;
-    }
-    .section-body p + p { margin-top: 1.2rem; }
-    .section-body em { color: var(--ink); font-style: italic; }
-
-    /* ─── LEARNING PILLS ─── */
-    .learning-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
-    .learning-pill {
-      font-size: 0.7rem;
-      font-weight: 400;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      border: 0.5px solid var(--accent);
-      border-radius: 40px;
-      padding: 0.25rem 0.8rem;
-      background: var(--accent-soft);
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      padding: 2rem 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      align-items: center;
-      border-top: 0.5px solid var(--rule);
-      margin-top: 0;
-    }
-    .footer-contact { font-size: 0.72rem; color: var(--ink-3); font-weight: 300; }
-    .footer-fun     { font-size: 0.72rem; color: var(--ink-3); font-weight: 300; text-align: center; font-style: italic; }
-    .footer-copy    { font-size: 0.72rem; color: var(--ink-3); font-weight: 300; text-align: right; }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 680px) {
-      header { padding: 0 1.2rem; }
-      nav { gap: 1rem; }
-      .page { padding: 5rem 1.2rem 4rem; }
-      .section-row { grid-template-columns: 1fr; gap: 0.8rem; padding: 2rem 0; }
-      footer { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.5rem 1.2rem; }
-      .footer-fun, .footer-copy { text-align: left; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me | M. Zuhad Dzulfikar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232b59ff'/><text x='50' y='67' font-family='Georgia,serif' font-size='44' fill='white' text-anchor='middle'>ZD</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
+<header><div class="wrap bar">
+<a class="logo" href="index.html">Zuhad<span>.</span></a>
+<nav aria-label="Main">
+<a href="index.html" class="keep">Portfolio</a>
+<a href="about me.html" aria-current="page">About me</a>
+<a href="index.html#contact" class="keep">Contact</a>
+<button class="tbtn" id="tbtn" type="button">Dark mode</button>
+</nav></div></header>
 
-  <!-- ─── HEADER ─── -->
-  <header>
-    <div>
-      <div class="header-name">M. Zuhad Dzulfikar</div>
-      <div class="header-sub">About Me</div>
-    </div>
-    <nav>
-      <a href="index.html">My Portfolio</a>
-      <a href="about me.html" class="active">About Me</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="toggle-icon">☀︎</span>
-        <span class="toggle-label-light">Light</span>
-        <span class="toggle-label-dark">Dark</span>
-      </button>
-    </nav>
-  </header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>Curious about what drives outcomes.</h1>
+<blockquote>“The goal is to turn data into information, and information into insight.”<cite>Carly Fiorina, American businesswoman and former CEO of Hewlett-Packard (HP)</cite></blockquote>
+</div></div>
 
-  <!-- ─── MAIN ─── -->
-  <main class="page">
+<div class="wrap about">
+<aside class="facts"><dl>
+<dt>Role</dt><dd>Data Analyst, Social Investment Dept., PT Japfa Comfeed Indonesia Tbk</dd>
+<dt>Education</dt><dd>B.Econ, Universitas Airlangga (GPA 3.81)</dd>
+<dt>Focus</dt><dd>Dashboards, EDA, data storytelling</dd>
+<dt>Contact</dt><dd><a href="mailto:dzulfikarzuhad@gmail.com">dzulfikarzuhad@gmail.com</a></dd>
+</dl></aside>
 
-    <div class="hero">
-  <div>
-    <h1>About<br><em>Me.</em></h1>
-  </div>
-  <div class="hero-meta">
-    <blockquote class="hero-quote">
-      &ldquo;The goal is to turn data into information,<br>and information into insight.&rdquo;
-      <cite>
-        — Carly Fiorina
-        <span class="cite-desc">American businesswoman and former CEO of Hewlett-Packard (HP)</span>
-      </cite>
-    </blockquote>
-  </div>
-</div>
+<div class="story">
+<section><h2>My background</h2>
+<p>I’m a graduate of Economics from Universitas Airlangga, building my career in data analysis. I’m passionate about turning data into insights, where analytical thinking meets practical problem-solving and both need a strong eye for detail.</p></section>
 
-    <div class="section-row">
-      <h2>My Background</h2>
-      <div class="section-body">
-        <p>
-          I'm a graduate of Economics from Universitas Airlangga, building my career in the field of data analysis.
-          I'm deeply passionate about turning data into insights — where analytical thinking meets practical problem-solving,
-          both requiring a strong attention to detail.
-        </p>
-      </div>
-    </div>
+<section><h2>My passion</h2>
+<p>I’ve always been curious about what drives outcomes: <em>why</em> certain trends happen, what influences decisions, and how data can reveal patterns that aren’t immediately obvious. That curiosity led me to study economics, where I developed a strong analytical mindset and learned to approach problems through a data-driven lens.</p>
+<p>Over time, I was drawn deeper into working with data: cleaning it, exploring it, and turning it into insights that matter. That’s what led me to a career in data analysis. My journey wasn’t strictly linear, but each step shaped how I think: structured, curious, and always looking for the story behind the numbers.</p></section>
 
-    <div class="section-row">
-      <h2>My Passion</h2>
-      <div class="section-body">
-        <p>
-          I've always been curious about what drives outcomes — <em>why</em> certain trends happen, what influences decisions,
-          and how data can reveal patterns that aren't immediately obvious. That curiosity led me to study economics,
-          where I developed a strong analytical mindset and learned to approach problems through a data-driven lens.
-        </p>
-        <p>
-          Over time, I found myself drawn deeper into working with data — cleaning it, exploring it,
-          and turning it into insights that actually matter. That's what led me to pursue a career in data analysis.
-          My journey wasn't strictly linear, but each step helped shape how I think: structured, curious,
-          and always looking for the story behind the numbers.
-        </p>
-      </div>
-    </div>
+<section><h2>What I’m learning</h2>
+<ul class="chips" style="margin:0 0 1rem"><li>Data Analytics</li><li>BI Analytics</li><li>Statistical Modelling</li><li>Data Storytelling</li></ul>
+<p>Good data work is never really finished. There’s always a better method, a cleaner pipeline, or a more compelling way to communicate findings. Right now I’m deepening my Python skills for more advanced data wrangling and exploring statistical modeling to go beyond descriptive analysis. I’m also improving how I present data visually, because the best insight means nothing if it isn’t communicated clearly.</p></section>
 
-    <div class="section-row">
-      <h2>What I'm<br><em>Learning</em></h2>
-      <div class="section-body">
-        <div class="learning-grid">
-          <span class="learning-pill">Data Analytics</span>
-          <span class="learning-pill">BI Analytics</span>
-          <span class="learning-pill">Statistical Modelling</span>
-          <span class="learning-pill">Data Storytelling</span>
-        </div>
-        <p>
-          I believe that good data work is never really finished — there's always a better method, a cleaner pipeline,
-          or a more compelling way to communicate findings. Right now I'm deepening my Python skills for more advanced data wrangling
-          and exploring statistical modeling to go beyond descriptive analysis. I'm also working on improving how I present
-          data visually, because the best insight means nothing if it isn't communicated clearly.
-        </p>
-      </div>
-    </div>
+<section><h2>Goals and aspirations</h2>
+<p>In the near term, I want to grow into a well-rounded data analyst who can handle the full pipeline, from raw, messy data to clear, decision-ready insights. I’m especially interested in where data meets social impact, where numbers can drive meaningful change in people’s lives and not just business metrics.</p>
+<p>Longer term, I aspire to take on more complex analytical challenges, whether that means moving into data science, building my own analytical frameworks, or contributing to work that matters at scale. Whatever the path, I want to keep asking better questions and telling clearer stories with data.</p></section>
+</div></div>
+</main>
 
-    <div class="section-row">
-      <h2>Goals &amp;<br><em>Aspirations</em></h2>
-      <div class="section-body">
-        <p>
-          In the near term, I want to grow into a well-rounded data analyst who can handle the full pipeline —
-          from raw, messy data all the way to clear, decision-ready insights. I'm especially interested in
-          the intersection of data and social impact, where numbers can drive meaningful change in people's lives,
-          not just business metrics.
-        </p>
-        <p>
-          Longer term, I aspire to take on roles that involve more complex analytical challenges — whether that means
-          moving into data science, building my own analytical frameworks, or contributing to work that genuinely
-          matters at scale. Whatever the path, I want to keep asking better questions and telling clearer stories with data.
-        </p>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- ─── FOOTER ─── -->
-  <footer>
-    <div class="footer-contact">dzulfikarzuhad@gmail.com</div>
-    <div class="footer-fun">Designed by Zuhad with Vanilla CSS</div>
-    <div class="footer-copy">© 2026 M. Zuhad Dzulfikar</div>
-  </footer>
-
-  <script>
-    /* ── Dark mode toggle ── */
-    (function() {
-      var saved = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-
-    document.getElementById('themeToggle').addEventListener('click', function() {
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      localStorage.setItem('theme', isDark ? 'light' : 'dark');
-    });
-
-    /* ── Page transition ── */
-    document.querySelectorAll('nav a').forEach(function(link) {
-      link.addEventListener('click', function(e) {
-        var href = this.getAttribute('href');
-        if (!href || href === '#') return;
-        e.preventDefault();
-        document.body.classList.add('leaving');
-        setTimeout(function() { window.location.href = href; }, 350);
-      });
-    });
-  </script>
-
+<footer><div class="wrap"><span>Designed by Zuhad with vanilla CSS</span><span>© 2026 M. Zuhad Dzulfikar</span></div></footer>
 </body>
 </html>
