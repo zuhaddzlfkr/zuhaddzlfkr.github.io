@@ -109,3 +109,5 @@ blockquote cite{display:block;font-family:var(--body);font-style:normal;font-siz
 .proj.tall{grid-template-columns:.85fr 1fr}
 .proj.tall .media{display:block}
 @media(max-width:820px){.proj.tall{grid-template-columns:1fr}}
+a.media{display:block}
+.proj.wide .side>p:first-child{margin-top:.2rem}
