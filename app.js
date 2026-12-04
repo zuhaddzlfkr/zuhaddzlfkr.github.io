@@ -15,4 +15,5 @@ c.querySelector('.n').onclick=function(){i=(i+1)%im.length;show()};show()});
 document.querySelectorAll('.filters button').forEach(function(f){f.onclick=function(){
 document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===f)});
 document.querySelectorAll('.proj').forEach(function(p){p.hidden=f.dataset.f!=='all'&&p.dataset.k!==f.dataset.f})}});
+var h=location.hash;if(h.length>1){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el){var go=function(){el.scrollIntoView({behavior:'instant',block:'start'})};addEventListener('load',function(){go();setTimeout(go,400)})}}
 })();
